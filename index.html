@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>العادات الإسلامية اليومية | Muslim Habits Tracker</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --primary: #146c43;
+      --primary-dark: #0f5132;
+      --accent: #c99738;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --success-bg: #e8f5ee;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(15, 81, 50, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: linear-gradient(180deg, #eef5f0 0%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 32px 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      text-align: center;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "۞";
+      position: absolute;
+      left: 20px;
+      top: 10px;
+      font-size: 64px;
+      opacity: 0.12;
+      color: #fff;
+    }
+
+    header h1 {
+      font-size: 1.9rem;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 1rem;
+      opacity: 0.92;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .progress-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .progress-header strong {
+      color: var(--primary-dark);
+      font-size: 1.05rem;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 12px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.3s ease;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .card-title h2 {
+      font-size: 1.2rem;
+      color: var(--primary-dark);
+    }
+
+    .badge {
+      background: var(--success-bg);
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .card p.desc {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .habit-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .habit-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #f9fafb;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .habit-item:hover {
+      background: var(--success-bg);
+    }
+
+    .habit-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .habit-item.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .tasbih-box {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .tasbih-box h2 {
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .tasbih-count {
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 12px 0;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      opacity: 0.85;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>العادات الإسلامية اليومية</h1>
+      <p>صفحة تجريبية لمتابعة العبادات والعادات اليومية للمسلم: الصلاة، الصوم، القرآن، الأذكار، والصدقة.</p>
+    </header>
+
+    <section class="progress-card" aria-label="نسبة الإنجاز اليومي">
+      <div class="progress-header">
+        <strong>نسبة الإنجاز اليومي</strong>
+        <span id="progress-text">0 / 0 مكتمل (0%)</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+    </section>
+
+    <main class="grid">
+      <article class="card">
+        <div class="card-title">
+          <h2>🕌 الصلاة</h2>
+          <span class="badge">الركن الثاني</span>
+        </div>
+        <p class="desc">عماد الدين وأول ما يُحاسَب عليه العبد يوم القيامة. حافظ على الصلوات الخمس في وقتها.</p>
+        <ul class="habit-list">
+          <label class="habit-item"><input type="checkbox" data-habit="fajr" /><span>صلاة الفجر</span></label>
+          <label class="habit-item"><input type="checkbox" data-habit="dhuhr" /><span>صلاة الظهر</span></label>
+          <label class="habit-item"><input type="checkbox" data-habit="asr" /><span>صلاة العصر</span></label>
+          <label class="habit-item"><input type="checkbox" data-habit="maghrib" /><span>صلاة المغرب</span></label>
+          <label class="habit-item"><input type="checkbox" data-habit="isha" /><span>صلاة العشاء</span></label>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card-title">
+          <h2>🌙 الصوم</h2>
+          <span class="badge">تزكية النفس</span>
+        </div>
+        <p class="desc">صوم رمضان فريضة، وصيام التطوع كالاثنين والخميس والأيام البيض يقرّب العبد من ربه.</p>
+        <ul class="habit-list">
+          <label class="habit-item"><input type="checkbox" data-habit="fasting-mon-thu" /><span>صيام الاثنين أو الخميس</span></label>
+          <label class="habit-item"><input type="checkbox" data-habit="fasting-white" /><span>صيام الأيام البيض (13-14-15)</span></label>
+          <label class="habit-item"><input type="checkbox" data-habit="suhoor" /><span>السحور والدعاء عند الإفطار</span></label>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card-title">
+          <h2>📖 القرآن والأذكار</h2>
+          <span class="badge">نور القلب</span>
+        </div>
+        <p class="desc">اجعل لك ورداً يومياً من القرآن الكريم، ولا تغفل عن أذكار الصباح والمساء.</p>
+        <ul class="habit-list">
+          <label class="habit-item"><input type="checkbox" data-habit="quran-wird" /><span>قراءة الورد اليومي من القرآن</span></label>
+          <label class="habit-item"><input type="checkbox" data-habit="adhkar-morning" /><span>أذكار الصباح</span></label>
+          <label class="habit-item"><input type="checkbox" data-habit="adhkar-evening" /><span>أذكار المساء</span></label>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card-title">
+          <h2>🤝 الصدقة والأخلاق</h2>
+          <span class="badge">أعمال صالحة</span>
+        </div>
+        <p class="desc">الصدقة تطفئ الخطيئة، والكلمة الطيبة وبر الوالدين وصلة الرحم من أحب الأعمال إلى الله.</p>
+        <ul class="habit-list">
+          <label class="habit-item"><input type="checkbox" data-habit="sadaqah" /><span>إخراج صدقة يومية ولو يسيرة</span></label>
+          <label class="habit-item"><input type="checkbox" data-habit="parents" /><span>بر الوالدين وصلة الرحم</span></label>
+          <label class="habit-item"><input type="checkbox" data-habit="dua" /><span>الدعاء للمسلمين</span></label>
+        </ul>
+      </article>
+    </main>
+
+    <section class="tasbih-box" aria-label="المسبحة الإلكترونية">
+      <h2>📿 المسبحة الإلكترونية</h2>
+      <p style="color: var(--muted); font-size: 0.92rem;">سبحان الله • الحمد لله • الله أكبر • لا إله إلا الله</p>
+      <div class="tasbih-count" id="tasbih-count">0</div>
+      <div class="btn-group">
+        <button class="btn-primary" id="tasbih-btn" type="button">تسبيح (+1)</button>
+        <button class="btn-secondary" id="tasbih-reset" type="button">إعادة تعيين</button>
+        <button class="btn-secondary" id="habits-reset" type="button">تصفير العادات</button>
+      </div>
+    </section>
+
+    <footer>
+      <p>تم إنشاء هذه الصفحة للتجربة • مشروع العادات الإسلامية</p>
+    </footer>
+  </div>
+
+  <script>
+    const checkboxes = Array.from(document.querySelectorAll('input[type="checkbox"][data-habit]'));
+    const progressText = document.getElementById('progress-text');
+    const progressFill = document.getElementById('progress-fill');
+    const tasbihCountEl = document.getElementById('tasbih-count');
+    const tasbihBtn = document.getElementById('tasbih-btn');
+    const tasbihReset = document.getElementById('tasbih-reset');
+    const habitsReset = document.getElementById('habits-reset');
+
+    const HABITS_KEY = 'muslim_habits_state_v1';
+    const TASBIH_KEY = 'muslim_tasbih_count_v1';
+
+    let savedHabits = JSON.parse(localStorage.getItem(HABITS_KEY) || '{}');
+    let tasbihCount = Number(localStorage.getItem(TASBIH_KEY) || 0);
+
+    function updateProgress() {
+      const total = checkboxes.length;
+      const done = checkboxes.filter((cb) => cb.checked).length;
+      const percent = total ? Math.round((done / total) * 100) : 0;
+      progressText.textContent = `${done} / ${total} مكتمل (${percent}%)`;
+      progressFill.style.width = `${percent}%`;
+    }
+
+    checkboxes.forEach((cb) => {
+      const key = cb.dataset.habit;
+      cb.checked = Boolean(savedHabits[key]);
+      cb.closest('.habit-item').classList.toggle('done', cb.checked);
+
+      cb.addEventListener('change', () => {
+        savedHabits[key] = cb.checked;
+        localStorage.setItem(HABITS_KEY, JSON.stringify(savedHabits));
+        cb.closest('.habit-item').classList.toggle('done', cb.checked);
+        updateProgress();
+      });
+    });
+
+    function renderTasbih() {
+      tasbihCountEl.textContent = tasbihCount;
+    }
+
+    tasbihBtn.addEventListener('click', () => {
+      tasbihCount += 1;
+      localStorage.setItem(TASBIH_KEY, String(tasbihCount));
+      renderTasbih();
+    });
+
+    tasbihReset.addEventListener('click', () => {
+      tasbihCount = 0;
+      localStorage.setItem(TASBIH_KEY, '0');
+      renderTasbih();
+    });
+
+    habitsReset.addEventListener('click', () => {
+      savedHabits = {};
+      localStorage.removeItem(HABITS_KEY);
+      checkboxes.forEach((cb) => {
+        cb.checked = false;
+        cb.closest('.habit-item').classList.remove('done');
+      });
+      updateProgress();
+    });
+
+    updateProgress();
+    renderTasbih();
+  </script>
+</body>
+</html>
